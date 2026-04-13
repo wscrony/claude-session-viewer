@@ -74,7 +74,7 @@ export function collectCmuxWorkspaces(): CmuxProject[] {
         );
 
         // Derive project name from cwd
-        // e.g., /Users/wshan/Documents/claude/Projects/EduDBMS/website/client → EduDBMS
+        // e.g., /home/user/Projects/MyProject/website/client → MyProject
         const projectName = deriveProjectName(cwd);
 
         if (!projectMap.has(projectName)) {

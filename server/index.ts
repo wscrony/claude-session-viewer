@@ -16,7 +16,7 @@ const PORT = STATIC_DIR
   ? parseInt(process.env.CSV_PORT ?? "3456", 10)
   : 3457; // dev mode: API on 3457, Vite on 3456
 
-app.use(cors());
+app.use(cors({ origin: STATIC_DIR ? `http://localhost:${PORT}` : `http://localhost:3456` }));
 
 // Production: serve static files
 if (STATIC_DIR) {
@@ -49,6 +49,12 @@ app.get("/api/dashboard", (_req: Request, res: Response) => {
 app.get("/api/sessions/:sessionId/detail", async (req: Request, res: Response) => {
   const sessionId = String(req.params.sessionId ?? "");
   const cwd = String(req.query.cwd ?? "");
+
+  // Input validation: prevent path traversal
+  if (!/^[a-zA-Z0-9_-]+$/.test(sessionId)) {
+    res.status(400).json({ error: "Invalid session ID format" });
+    return;
+  }
 
   if (!cwd) {
     res.status(400).json({ error: "cwd query parameter is required" });
@@ -188,7 +194,7 @@ watcher.on("all", () => {
 });
 
 // ── Start ──
-app.listen(PORT, () => {
+app.listen(PORT, "127.0.0.1", () => {
   console.log(`\x1b[36m[CSV]\x1b[0m Server running on http://localhost:${PORT}`);
   console.log(`\x1b[36m[CSV]\x1b[0m Watching: ${CLAUDE_DIR}/sessions, ${CMUX_DIR}/sessions`);
   startClaudeBridge();
