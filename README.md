@@ -24,7 +24,7 @@ Real-time dashboard for monitoring Claude Code sessions across [cmux](https://cm
 
 ```bash
 # Clone and install
-git clone https://github.com/wshan/claude-session-viewer.git
+git clone https://github.com/wscrony/claude-session-viewer.git
 cd claude-session-viewer
 npm install
 
