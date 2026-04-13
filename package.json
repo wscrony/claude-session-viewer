@@ -1,0 +1,69 @@
+{
+  "name": "claude-session-viewer",
+  "version": "0.1.0",
+  "description": "Real-time dashboard for monitoring Claude Code sessions across cmux workspaces",
+  "type": "module",
+  "license": "MIT",
+  "author": "Wook-Shin Han",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wshan/claude-session-viewer"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "dashboard",
+    "session-viewer",
+    "cmux",
+    "developer-tools"
+  ],
+  "bin": {
+    "claude-session-viewer": "./cli/index.ts"
+  },
+  "files": [
+    "cli/",
+    "server/",
+    "shared/",
+    "src/",
+    "dist/",
+    "index.html",
+    "vite.config.ts",
+    "tailwind.config.ts",
+    "postcss.config.js",
+    "tsconfig.json",
+    "tsconfig.server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "vite",
+    "dev:server": "tsx watch server/index.ts",
+    "build": "vite build",
+    "start": "tsx cli/index.ts",
+    "start:open": "tsx cli/index.ts --open",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsx": "^4.19.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.3"
+  }
+}
